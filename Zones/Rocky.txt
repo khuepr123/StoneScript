@@ -1,0 +1,57 @@
+var speedup = import Utilities/Speedup
+var utility = import Utilities/Utility
+var debuff = import Utilities/Debuff
+var timing = import Utilities/Timing
+
+?loc = rocky
+	?foe = dysangelos_bearer
+		equipL fire sword dF -big
+		equipR vigor sword dL -big
+		debuff.all()
+		timing.defend(32, 67)
+		utility.bardiche()
+	
+	:?foe = dysangelos_elementalist
+		?foe = poison
+			equipL ice sword dI -big
+			equipR ice wand D
+		?foe = vigor
+			equipL poison wand D
+			equipR poison sword D -big
+		?foe = aether
+			equipL vigor sword dL -big
+			equipR vigor sword D -big
+		?foe = fire
+			equipL aether sword dU -big
+			equipR aether hammer D
+		?foe = ice
+			equipL fire sword dF -big
+			equipR fire sword D -big
+
+		debuff.basic()
+		?foe.buffs.GetCount("buff_protection") > 0
+			timing.defend(32, 55)
+
+	:?foe = dysangelos_perfected
+		equipL poison sword D -big
+		equipR vigor sword D -big
+		?foe.armor > 0
+			equipL aether hammer D
+			equipR Destroyer
+		debuff.all()
+		timing.evade(115, 75)
+		timing.defend(32, 87)
+		?foe.buffs.string = adaptive
+			debuff.cleanseFoe()
+		?foe.distance < 5 & item.right = vigor
+			activate potion
+	:
+		equipL poison wand D
+		equipR vigor wand dL
+	utility.shield(11)
+	?foe.state ! 115
+		speedup.speedup()
+	?foe.state = 116
+		utility.shield(0)
+	utility.essential()
+	utility.summon("fire")

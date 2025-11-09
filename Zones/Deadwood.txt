@@ -1,0 +1,35 @@
+var speedup = import Utilities/Speedup
+var utility = import Utilities/Utility
+var debuff = import Utilities/Debuff
+var timing = import Utilities/Timing
+
+?loc = deadwood
+	?foe = boss
+		equipL ice sword dI
+		equipR vigor sword dL
+		// equipL big ice sword dI
+		// equipR big vigor sword dL
+		timing.evade(32, 70)
+		// equipR compound
+		?foe.buffs.string = poena_mirror
+			debuff.cleanseFoe()
+		debuff.basic()
+		utility.bardiche()
+		utility.shield(22)
+	:
+		?foe.distance <= 22
+			equipL poison wand dP
+			equipR fire wand dF
+		?foe = immune_to_ranged
+			?foe.distance <= 10
+				equip heavy hammer
+			:
+				equipL vigor sword dL
+		?foe.distance <= 5
+			utility.blade(12)
+		utility.shield(10)
+		?pickup.distance > 30
+			?time < 150 ///////////////////// temporary /////////////////////
+				utility.summon("aether")
+	speedup.speedup()
+	utility.essential()

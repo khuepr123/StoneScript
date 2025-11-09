@@ -1,0 +1,20 @@
+func withinStateTime(stateCheck, timeCheck, length)
+	var timeCheckRight = timeCheck + length
+	return foe.state = stateCheck & 
+	^foe.time >= timeCheck &
+	^foe.time <= timeCheckRight
+
+
+func evade(fState, fTime)
+	?withinStateTime(fState, fTime, 5) |
+	^foe.distance < 0
+		equipL mind
+
+
+func defend(fState, fTime)
+	?withinStateTime(fState, fTime, 5)
+		equipR towering
+
+func defendRange(fState, fTime, fRange)
+	?withinStateTime(fState, fTime, fRange)
+		equipR towering

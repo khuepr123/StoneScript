@@ -1,0 +1,68 @@
+
+
+var qTimer = 0
+
+// var badQLoc = [
+// 	^"fungus_forest_boss_harder",
+// 	^"undead_crypt_boss_harder",
+// 	^"bronze_guardian_harder",
+// 	^"placeholder_string??!!"
+// ]
+
+func updateQTimer()
+	?loc.begin | loc.loop
+		qTimer = 0
+	?qTimer <= 2
+		qTimer = 0
+	:
+		qTimer = qTimer + 1
+		?qTimer >= 120
+			qTimer = 0
+
+func speedup()
+	?foe.distance >= 11 & foe.distance <= 16
+		?item.GetCooldown("bash") <= 0 & (foe.count > 2 | foe = boss)
+			equipR bash
+		:?item.GetCoolDown("dash") <= 0
+			equipR dash
+	?pickup.distance < 7
+		equipL star
+	:?foe.distance >= 16 & ai.walking
+		?item.GetCooldown("quarterstaff") < 1
+			?qTimer > 2
+				equipL triskelion
+				updateQTimer()
+			:
+				equip quarterstaff
+				qTimer = qTimer + 1
+				// >Counter = @qTimer@
+				?item.CanActivate("quarterstaff")
+					activate quarterstaff
+		:
+			equipL triskelion
+			updateQTimer()
+	:
+		updateQTimer()
+
+func harvestResource()
+	
+	var hc = item.GetCooldown("hatchet")
+	?loc=Deadwood & harvest.distance < 7 & hc <= 0 | hc >= 100
+		equipR hatchet
+		?harvest.distance < 5
+			activate hatchet
+
+	var sh = item.GetCooldown("shovel")
+	?loc=Rocky & harvest.distance < 7 & sh <= 0 | sh >= 220
+		equip shovel
+		?harvest.distance <= 2
+			activate R
+
+	?pickup.distance < 10
+		equipL triskelion
+
+
+func speedup_triskelion_only()
+	?foe.distance >= 16 & ai.walking
+		equipL triskelion
+	

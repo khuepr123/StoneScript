@@ -1,0 +1,13 @@
+>`0,6,Ftime: @foe.time@
+>`0,7,Flevel: @foe.level@
+>`0,8,Fstate: @foe.state@
+>`0,9,FID: "@foe.id@"
+>`0,10,Fdist: @foe.distance@
+>`0,11,Fcount: @foe.count@
+// >`0,11,AI enabled: @ai.enabled@
+>`0,12,Loc: @loc.id@
+>`0,13,Fdebuffs: @foe.debuffs.string@
+>`0,14,Fbuffs: @foe.buffs.string@
+>`0,15,equipL @item.left@
+>`0,16,equipR @item.right@
+>`0,17,I.buff: @buffs.string@

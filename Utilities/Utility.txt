@@ -1,0 +1,54 @@
+func activateRange(lostItem, endReq)
+	var cooldown = item.GetCooldown(lostItem)
+	?cooldown <= 0 | cooldown > endReq
+		// >@lostItem@
+		?lostItem = talisman
+			equipR @lostItem@
+		:
+			equip @lostItem@
+		activate R
+
+func tryActivate(lostItem)
+	activateRange(lostItem, 999999)
+
+
+func bardiche()
+	?foe = boss & foe.distance <= 10 & debuffs.GetCount("debuff_chill") = 0
+			activateRange("bardiche", 870)
+
+func blade(foecount)
+	?foe.count >= foecount
+		tryActivate("blade")
+	
+
+
+func summon(element)
+	?item.right ! quarterstaff & time >= 4
+		var follower = ""
+		?element = "fire"
+			follower = "cinderwisp"
+		:?element = "aether"
+			follower = "voidweaver"
+		var target_talisman = "talisman " + element
+		?summon.count = 0 |
+		^summon.GetId() ! follower
+			activateRange(target_talisman, 110)
+
+
+func essential()
+	?loc.begin | loc.loop
+		equipR compound
+	?item.left.state = 3
+		equipL *0 wand //trash
+		equipL @item.left@
+	?item.right.state = 3
+		equipR *0 shield //trash
+		equip @item.right@
+
+func shield(dist)
+	?foe.distance >= dist
+		?armor < 14
+			equipR regenerator
+		:
+			equipR compound -regenerator
+

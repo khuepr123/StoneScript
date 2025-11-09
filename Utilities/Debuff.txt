@@ -1,0 +1,73 @@
+var damage_dealer = "poison sword -big dP *10"
+var chill_dealer = "ice sword -big dI"
+var dot_dealer = "fire sword -big dF"
+var heal_dealer = "vigor sword -big dL *10"
+
+
+func tryApply(debuff, maxCount, leftItem, rightItem)
+	var debuff_string = "debuff_" + debuff
+
+	// >`0,3,ushuck
+	// >`0,1,@foe.debuffs.GetCount(debuff_string)@
+	// >`0,2,@debuff_string@
+
+	?foe.debuffs.GetCount(debuff_string) < maxCount
+		equipL @leftItem@
+		equipR @rightItem@
+		return true
+	:
+		return false
+
+
+func applyChill()
+	return tryApply("chill", 6, chill_dealer, "mask")
+	
+func applyDamage()
+	var damageImmune = [
+		^"yeti",
+	]
+	?damageImmune.Contains(foe.id)
+		return false
+	return tryApply("damage", 1, damage_dealer, "mask")
+
+func applyDot()
+	return tryApply("dot", 1, dot_dealer, "mask")
+
+func basic()
+	?foe.buffs.GetCount("buff_protection") = 0
+		applyDamage()
+		applyChill()
+		applyDot()
+
+
+func all()
+	applyHeal()
+	basic()
+
+// Vigor
+func applyHeal()
+	?hp < maxhp
+		equipR @heal_dealer@
+
+// Aether
+func applyUnmake()
+	>
+
+func castCheck(lowerBound)
+	return (armor * 10 + armor.f >= lowerBound * 10 + 1)
+
+func cleanseFoe()
+	?item.GetCooldown("wand_vigor") <= 0
+		?castCheck(1)
+			equipL reset
+			activate L
+		:
+			equipR regenerator
+
+func berserker()
+	?item.GetCooldown("staff_poison") <= 0
+		equip berserker
+		?castCheck(8)
+			activate R
+		:
+			equipR regenerator

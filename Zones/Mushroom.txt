@@ -1,0 +1,31 @@
+var speedup = import Utilities/Speedup
+var utility = import Utilities/Utility
+
+?loc = mushroom
+	?foe = boss
+		equipL poison wand +13
+		?armor >= 5
+			equipR poison wand dP
+		:
+			equipR poison shield A *7
+		utility.bardiche()
+		?foe.id = "mushroom_boss_fat"
+			?foe.distance >= 9
+				timing.evade(32, 19)
+			:
+				timing.evade(32, 27)
+		:
+			timing.evade(32, 47)
+	:
+		equipL poison wand +13
+		equipR poison wand dP
+		// equipR poison shield A *7
+		?foe.distance <= 10
+			equipR poison wand dP
+			utility.tryActivate(mask)
+		// utility.blade(12)
+		utility.shield(25)
+		utility.summon("aether")
+	speedup.speedup()
+	utility.essential()
+

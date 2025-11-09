@@ -1,0 +1,31 @@
+var speedup = import Utilities/Speedup
+var utility = import Utilities/Utility
+var debuff = import Utilities/Debuff
+var timing = import Utilities/Timing
+
+?loc = icy
+	?foe = boss
+		equipL fire sword dF
+		equipR vigor sword dL
+		// equipR compound
+		debuff.basic()
+		timing.defendRange(32, 50, 10)
+		speedup.speedup()
+		utility.bardiche()
+	:
+		equipR fire sword dF
+		equipL poison wand D
+		?foe = pillar
+			equipR aether wand dU *8
+			equipL aether wand dU *7
+			equipL aether sword dU -big
+		:?foe = wall
+			equipR aether wand dU *8
+			equipL aether sword dU -big
+		:?foe = ice_elemental
+			equipR towering
+		utility.shield(11)
+		speedup.speedup()
+		timing.evade(-100, -100)
+	utility.essential()
+
